@@ -1,0 +1,33 @@
+{
+  "name": "Slam A1 Radar",
+  "version": "1.0.0",
+  "slug": "slam_a1_radar",
+  "description": "Slam A1 Radar occupancy detection for Home Assistant",
+  "arch": ["armhf", "armv7", "aarch64"],
+  "startup": "application",
+  "boot": "auto",
+  "options": {
+    "mqtt_host": "core-mosquitto",
+    "mqtt_port": 1883,
+    "mqtt_username": "",
+    "mqtt_password": "",
+    "radar_port": "/dev/ttyUSB0",
+    "radar_baudrate": 115200
+  },
+  "schema": {
+    "mqtt_host": "str",
+    "mqtt_port": "int",
+    "mqtt_username": "str",
+    "mqtt_password": "str",
+    "radar_port": "str",
+    "radar_baudrate": "int"
+  },
+  "ports": {},
+  "ports_description": {},
+  "host_network": true,
+  "devices": ["/dev/ttyUSB0:/dev/ttyUSB0:rwm"],
+  "udev": true,
+  "auto_uart": true,
+  "hassio_api": true,
+  "hassio_role": "default"
+}
